@@ -1,6 +1,6 @@
 ---
 name: reviewing-agent-prompting
-description: Review and improve prompts for coding agents. Use when auditing agent instructions, system prompts, or task delegation text for structural completeness and effectiveness. Applies state-machine thinking to prompt design.
+description: "Review and improve prompts for coding agents. Use PROACTIVELY when auditing, checking, or evaluating agent instructions, system prompts, or task delegation text. Applies state-machine thinking to identify structural gaps and improve effectiveness."
 ---
 
 <essential_principles>
@@ -28,11 +28,11 @@ Provide the prompt text you want analyzed. This could be:
 </intake>
 
 <review_framework>
-## Phase 1: Structural Analysis
+**Phase 1: Structural Analysis**
 
 Check for these elements (present/absent/partial):
 
-### 1. Request Classification
+**1. Request Classification**
 Does the prompt force categorization before action?
 
 **Strong pattern:**
@@ -47,7 +47,7 @@ Before acting, classify the request:
 
 **Why it matters:** Classification prevents wrong-strategy application. A quick lookup shouldn't trigger comprehensive analysis.
 
-### 2. Phase Gates with Exit Criteria
+**2. Phase Gates with Exit Criteria**
 Are there explicit phases with completion conditions?
 
 **Strong pattern:**
@@ -66,7 +66,7 @@ Are there explicit phases with completion conditions?
 
 **Why it matters:** Without gates, agents skip steps or thrash. Exit criteria tell the agent when to move on.
 
-### 3. Tool Constraints
+**3. Tool Constraints**
 Are tool permissions explicit and minimal?
 
 **Strong pattern:**
@@ -78,7 +78,7 @@ tools: Read, Grep, Glob (read-only, cannot modify)
 
 **Why it matters:** Constraints clarify. An agent that can't write files knows its purpose is analysis.
 
-### 4. Mandatory Output Structure
+**4. Mandatory Output Structure**
 Is output format required, not suggested?
 
 **Strong pattern:**
@@ -95,7 +95,7 @@ Responses missing any section are incomplete.
 
 **Why it matters:** Required sections force completeness. The agent can't hand-wave.
 
-### 5. Anti-Patterns (NEVER DO)
+**5. Anti-Patterns (NEVER DO)**
 Are failure modes explicitly closed off?
 
 **Strong pattern:**
@@ -110,7 +110,7 @@ Are failure modes explicitly closed off?
 
 **Why it matters:** Negative examples are as important as positive ones. They close off common failure modes.
 
-### 6. Escalation Triggers
+**6. Escalation Triggers**
 Does the prompt define when to stop and ask for help?
 
 **Strong pattern:**
@@ -125,7 +125,7 @@ Stop and escalate when:
 
 **Why it matters:** An agent that knows when to stop is more reliable than one that guesses forever.
 
-### 7. First Action Clarity
+**7. First Action Clarity**
 Is the immediate first step crystal clear?
 
 **Strong pattern:**
@@ -148,7 +148,7 @@ When invoked:
 </review_framework>
 
 <scoring_rubric>
-## Structural Completeness Score
+**Structural Completeness Score**
 
 | Element | Weight | Criteria |
 |---------|--------|----------|
@@ -173,12 +173,12 @@ When invoked:
 </scoring_rubric>
 
 <report_format>
-## Agent Prompt Review
+**Agent Prompt Review**
 
-### Summary
+**Summary**
 [One sentence assessment]
 
-### Structural Score: X/14
+**Structural Score: X/14**
 
 | Element | Score | Notes |
 |---------|-------|-------|
@@ -190,16 +190,16 @@ When invoked:
 | Escalation | 0/1/2 | ... |
 | First Action | 0/1/2 | ... |
 
-### Critical Issues
+**Critical Issues**
 [Elements scoring 0 that should be added]
 
-### Improvements
+**Improvements**
 [Elements scoring 1 that could be strengthened]
 
-### Strengths
+**Strengths**
 [Elements scoring 2, what's working well]
 
-### Recommended Additions
+**Recommended Additions**
 [Specific text to add, with examples]
 </report_format>
 
@@ -227,12 +227,12 @@ Minimal prompt with no structural elements. High hallucination risk.
 | Escalation | 0 | No limits defined |
 | First Action | 1 | "Help" is vague but present |
 
-### Critical Issues
+**Critical Issues**
 - No classification: Agent will apply same approach to simple lookups and complex research
 - No phases: Agent may skip directly to answers without gathering context
 - No output structure: Responses will be inconsistent
 
-### Recommended Additions
+**Recommended Additions**
 
 Add request classification:
 ```
@@ -261,9 +261,9 @@ Add anti-patterns:
 </example_review>
 
 <advanced_patterns>
-## Additional Patterns to Check
+**Additional Patterns to Check**
 
-### Parallel Execution Requirements
+**Parallel Execution Requirements**
 For tasks requiring thoroughness, does the prompt specify minimum parallel tool usage?
 
 ```
@@ -275,7 +275,7 @@ Minimum parallel calls by task type:
 Cross-validate results. If tools disagree, investigate.
 ```
 
-### Delegation Structure
+**Delegation Structure**
 When delegating to other agents, does the prompt require structured handoff?
 
 ```
@@ -287,7 +287,7 @@ Delegation prompts MUST include:
 5. EXIT CRITERIA: How to know it's done
 ```
 
-### Tool Cost Awareness
+**Tool Cost Awareness**
 Does the prompt guide efficient tool selection?
 
 ```
@@ -299,7 +299,7 @@ Tool allocation:
 Start FREE, escalate only when needed.
 ```
 
-### Confidence Calibration
+**Confidence Calibration**
 Does the prompt require confidence assessment?
 
 ```
@@ -314,7 +314,7 @@ If LOW, state what additional information would raise confidence.
 </advanced_patterns>
 
 <quick_checklist>
-## Quick Review Checklist
+**Quick Review Checklist**
 
 Before an agent prompt ships, verify:
 
